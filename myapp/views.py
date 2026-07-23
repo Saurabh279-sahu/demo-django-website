@@ -24,3 +24,6 @@ def formcode(request):
     formtbl.objects.create(Name=a,Father=b,Mobile=c,email=d,Password=e)
     return HttpResponse("Your data saved")
 
+def formshow(request):
+    data=formtbl.objects.all()
+    return render(request,"formshow.html",{"fetchdata":data})

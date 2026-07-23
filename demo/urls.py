@@ -23,4 +23,5 @@ urlpatterns =[
     path('about/',views.about),
     path('form/',views.form),
     path('formcode/',views.formcode),
+    path('formshow/',views.formshow),
 ]
