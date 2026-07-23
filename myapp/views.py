@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.shortcuts import HttpResponse
 from myapp.models import formtbl
 
@@ -27,3 +27,8 @@ def formcode(request):
 def formshow(request):
     data=formtbl.objects.all()
     return render(request,"formshow.html",{"fetchdata":data})
+
+def formdelete(request,id):
+    data=formtbl.objects.get(id=id)
+    data.delete()
+    return redirect("../formshow")

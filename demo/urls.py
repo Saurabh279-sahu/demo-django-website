@@ -24,4 +24,5 @@ urlpatterns =[
     path('form/',views.form),
     path('formcode/',views.formcode),
     path('formshow/',views.formshow),
+    path('formdelete/<int:id>',views.formdelete),
 ]
