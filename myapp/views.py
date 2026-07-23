@@ -1,0 +1,26 @@
+from django.shortcuts import render
+from django.shortcuts import HttpResponse
+from myapp.models import formtbl
+
+# Create your views here.
+def home(request):
+    return render(request, template_name= "home.html")
+
+def about(request):
+    return render(request, template_name= "about.html")
+
+def form(request):
+    return render(request,template_name="form.html")
+
+def formcode(request):
+    a=request.POST.get("name")
+    b=request.POST.get("Father")
+    c=request.POST.get("Mobile")
+    d=request.POST.get("email")
+    e=request.POST.get("pass")
+
+    #return HttpResponse({a,b,c,d,e}) #for checking
+
+    formtbl.objects.create(Name=a,Father=b,Mobile=c,email=d,Password=e)
+    return HttpResponse("Your data saved")
+
