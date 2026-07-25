@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Paga</h1><br><br>
+    <form action="../formupdate/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{fetchdata.id}}">
+        Name <input type="text" name="name" value="{{fetchdata.Name}}"><br><br>
+        Father <input type="text" name="Father" value="{{fetchdata.Father}}"><br><br>
+        Mobile <input type="number" name="Mobile" value="{{fetchdata.Mobile}}"><br><br>
+        Email <input type="email" name="email" value="{{fetchdata.email}}"><br><br>
+        Password <input type="password" name="password" value="{{fetchdata.Password}}">
+        <button>Update</button>
+    </form>
+</body>
+</html>

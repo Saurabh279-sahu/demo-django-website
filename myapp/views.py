@@ -32,3 +32,18 @@ def formdelete(request,id):
     data=formtbl.objects.get(id=id)
     data.delete()
     return redirect("../formshow")
+
+def formedit(request,id):
+    data=formtbl.objects.get(id=id)
+    return render(request,"formedit.html",{"fetchdata":data})
+
+def formupdate(request):
+    a=request.POST.get("name")
+    b=request.POST.get("Father")
+    c=request.POST.get("Mobile")
+    d=request.POST.get("email")
+    e=request.POST.get("password")
+    f=request.POST.get("id")
+
+    formtbl.objects.filter(id=f).update(Name=a,Father=b,Mobile=c,email=d,Password=e)
+    return redirect("../formshow")
