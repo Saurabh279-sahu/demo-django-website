@@ -12,3 +12,10 @@ class formtbl(models.Model):
 
     def __str__(self):
         return f"{self.id},{self.Name},{self.Father},{self.Mobile},{self.email},{self.Password}"
+
+class filetbl(models.Model):
+    id=models.AutoField(primary_key=True)
+    filename=models.FileField()
+
+    def __str__(self):
+        return f"{self.id},{self.filename}"

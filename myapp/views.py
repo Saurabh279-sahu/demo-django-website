@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import HttpResponse
-from myapp.models import formtbl
+from myapp.models import formtbl, filetbl
 
 # Create your views here.
 def home(request):
@@ -47,3 +47,11 @@ def formupdate(request):
 
     formtbl.objects.filter(id=f).update(Name=a,Father=b,Mobile=c,email=d,Password=e)
     return redirect("../formshow")
+
+def fileupload(request):
+    return render(request,"fileupload.html")
+
+def fileuploadcode(request):
+        a = request.FILES.get("name")
+        filetbl.objects.create(filename=a)
+        return HttpResponse("your file uploaaded 🗃️")   # ya kisi aur page par
