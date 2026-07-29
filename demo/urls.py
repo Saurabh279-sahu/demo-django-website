@@ -29,4 +29,6 @@ urlpatterns =[
     path('formupdate/',views.formupdate),
     path('fileupload/',views.fileupload),
     path('fileuploadcode/',views.fileuploadcode),
+    path('SignUp/',views.signup),
+    path('signupcode/',views.signupcode),
 ]

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import HttpResponse
-from myapp.models import formtbl, filetbl
+from myapp.models import formtbl, filetbl, signuptbl
 
 # Create your views here.
 def home(request):
@@ -55,3 +55,20 @@ def fileuploadcode(request):
         a = request.FILES.get("name")
         filetbl.objects.create(filename=a)
         return HttpResponse("your file uploaaded 🗃️")   # ya kisi aur page par
+
+def signup(request):
+    return render(request, "signup.html")
+
+def signupcode(request):
+    a=request.POST.get("name")
+    b=request.POST.get("email")
+    c=request.POST.get("pass")
+    d=request.POST.get("city")
+
+    data=signuptbl.objects.filter(email=b).first()
+    if not data:
+        signuptbl.objects.create(name=a,email=b,password=c,city=d)
+        return HttpResponse("SignUp data store")
+    else:
+        return HttpResponse("This email is already exist")
+
