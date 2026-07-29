@@ -31,4 +31,7 @@ urlpatterns =[
     path('fileuploadcode/',views.fileuploadcode),
     path('SignUp/',views.signup),
     path('signupcode/',views.signupcode),
+    path('login/',views.login),
+    path('logincode/',views.logincode),
+    
 ]

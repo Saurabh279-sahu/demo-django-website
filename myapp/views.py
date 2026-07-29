@@ -72,3 +72,18 @@ def signupcode(request):
     else:
         return HttpResponse("This email is already exist")
 
+def login(request):
+    return render(request, "login.html")
+
+def logincode(request):
+    a=request.POST.get("email")
+    b=request.POST.get("pass")
+    
+    data=signuptbl.objects.filter(email=a).first()
+    if not data:
+        return HttpResponse("email id wrong")
+    else:
+        if data.password==b:
+            return HttpResponse("You can login")
+        else:
+            return HttpResponse("Password wrong")        
