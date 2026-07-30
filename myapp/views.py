@@ -1,3 +1,5 @@
+import email
+
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from myapp.models import formtbl, filetbl, signuptbl
@@ -94,5 +96,6 @@ def dashboard(request):
     sesid=request.session.get("user")
     if not sesid:
         return redirect("../login")
-    return render(request, "dashboard.html")
+    data=signuptbl.objects.filter(email=sesid).first()
+    return render(request, "dashboard.html", {"fetchdata":data})
 
