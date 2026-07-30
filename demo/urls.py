@@ -34,4 +34,6 @@ urlpatterns =[
     path('login/',views.login),
     path('logincode/',views.logincode),
     path('dashboard/',views.dashboard),
+    path('profile/',views.profile),
+    
 ]

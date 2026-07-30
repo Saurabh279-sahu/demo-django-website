@@ -99,3 +99,9 @@ def dashboard(request):
     data=signuptbl.objects.filter(email=sesid).first()
     return render(request, "dashboard.html", {"fetchdata":data})
 
+def profile(request):
+    sesid=request.session.get("user")
+    if not sesid:
+        return redirect("../login")
+    data=signuptbl.objects.filter(email=sesid).first()
+    return render (request, "profile.html",{"fetchdata":data})
