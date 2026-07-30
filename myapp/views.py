@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.shortcuts import HttpResponse
+from django.http import HttpResponse
 from myapp.models import formtbl, filetbl, signuptbl
 
 # Create your views here.
@@ -84,6 +84,15 @@ def logincode(request):
         return HttpResponse("email id wrong")
     else:
         if data.password==b:
-            return HttpResponse("You can login")
+            #return HttpResponse("You can login")
+            request.session["user"]=a
+            return redirect("../dashboard")
         else:
             return HttpResponse("Password wrong")        
+
+def dashboard(request):
+    sesid=request.session.get("user")
+    if not sesid:
+        return redirect("../login")
+    return render(request, "dashboard.html")
+
