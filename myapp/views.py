@@ -105,3 +105,32 @@ def profile(request):
         return redirect("../login")
     data=signuptbl.objects.filter(email=sesid).first()
     return render (request, "profile.html",{"fetchdata":data})
+
+def changepassword(request):
+    sesid=request.session.get("user")
+    if not sesid:
+        return redirect("../login")
+    return render(request, "changepassword.html")
+
+def changepasswordcode(request):
+    a=request.POST.get("opass")
+    b=request.POST.get("npass")
+    c=request.POST.get("cpass")
+    sesid=request.session.get("user")
+    if not sesid:
+        return redirect("../login")
+
+
+    data=signuptbl.objects.filter(email=sesid).first()
+    if data is None:
+        return HttpResponse("User not found")
+    if data.password == a:
+        if b==c:
+            signuptbl.objects.filter(email=sesid).update(password=b)
+            return redirect("../login")
+        else:
+            return HttpResponse("new and confirm password not match")
+    else:
+        return HttpResponse("old password wrong")
+
+

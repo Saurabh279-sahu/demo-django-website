@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from streamlit import logout
 from myapp import views
 urlpatterns =[
     path('admin/', admin.site.urls),
@@ -35,5 +36,7 @@ urlpatterns =[
     path('logincode/',views.logincode),
     path('dashboard/',views.dashboard),
     path('profile/',views.profile),
-    
+    path('changepassword/', views.changepassword),
+    path('changepasswordcode/',views.changepasswordcode),
 ]
+
