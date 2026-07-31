@@ -38,5 +38,6 @@ urlpatterns =[
     path('profile/',views.profile),
     path('changepassword/', views.changepassword),
     path('changepasswordcode/',views.changepasswordcode),
+    path('logout/',views.logout),
 ]
 

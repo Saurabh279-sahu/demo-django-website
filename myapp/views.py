@@ -133,4 +133,9 @@ def changepasswordcode(request):
     else:
         return HttpResponse("old password wrong")
 
-
+def logout(request):
+    sesid=request.session.get("user")
+    if not sesid:
+        return redirect("../login")
+    request.session.flush()
+    return redirect("../login")
